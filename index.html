@@ -11,7 +11,7 @@ html,body{margin:0;background:#DDE3DB}
 body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#14231B}
 button{font-family:inherit;cursor:pointer}
 select{font-family:inherit}
-#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#F3F5F1;display:flex;flex-direction:column;position:relative}
+#app{max-width:430px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;background:#F3F5F1;display:flex;flex-direction:column;position:relative}
 @media (min-width:600px){#app{margin:16px auto;min-height:844px;height:844px;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(20,35,27,.25)}}
 .main{flex:1;overflow-y:auto;padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px}
 h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
@@ -35,7 +35,7 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
 .btn2{height:54px;border-radius:14px;border:1px solid #C3CEC4;background:#fff;color:#14231B;font-size:16px;font-weight:700;width:100%}
 .btnd{height:54px;border-radius:14px;border:1.5px solid #A02A12;background:#fff;color:#A02A12;font-size:16px;font-weight:700;width:100%}
 .btn:focus-visible,.btn2:focus-visible,.btnd:focus-visible,.chip:focus-visible,.card:focus-visible,.nb:focus-visible,.back:focus-visible,select:focus-visible,.step:focus-visible{outline:3px solid #0B5FFF;outline-offset:2px}
-.nav{height:72px;flex:none;background:#fff;border-top:1px solid #E0E7DF;display:flex}
+.nav{height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);flex:none;background:#fff;border-top:1px solid #E0E7DF;display:flex}
 .nb{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:#4A5B50}
 .nb.a{color:#1B7F4B}
 .top{display:flex;align-items:center;gap:12px}
