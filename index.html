@@ -76,6 +76,7 @@ h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
 .scrim{position:absolute;inset:0;background:rgba(20,35,27,.4);z-index:5}
 .fbtn{display:flex;align-items:center;gap:8px;flex:none}
 .list{display:flex;flex-direction:column;gap:10px}
+.cta{position:sticky;bottom:0;margin:0 -20px -24px;padding:12px 20px 16px;background:#F3F5F1;border-top:1px solid #E0E7DF;display:flex;flex-direction:column;gap:10px;z-index:2}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 </style>
 </head>
@@ -229,7 +230,7 @@ function vDetails() {
     '<div class="fld"><p class="lbl">Players</p>' + dots(g) +
     (enough ? '<div class="ok">' + ICON.checkS + "Enough players: this game will go ahead</div>"
             : '<div class="warn">' + ICON.infoS + plural(need, "more player") + " needed for this game to go ahead</div>") + "</div>" +
-    btn + "</div>";
+    '<div class="cta">' + btn + "</div></div>";
 }
 function vConfirm() {
   var g = game(S.gid);
@@ -237,7 +238,7 @@ function vConfirm() {
     "<h1>Reserve your place?</h1>" +
     kv([["Sport", g.sport], ["Level", g.level], ["When", when(g)], ["Where", g.campus], ["Places left", left(g)]]) +
     '<p class="muted" style="margin:0;font-size:14px;line-height:1.45">You can cancel your reservation at any time from the game lobby.</p>' +
-    '<div class="list" style="margin-top:6px"><button class="btn" data-act="reserve">Confirm reservation</button><button class="btn2" data-act="todetails">Back</button></div></div>';
+    '<div class="cta"><button class="btn" data-act="reserve">Confirm reservation</button><button class="btn2" data-act="todetails">Back</button></div></div>';
 }
 function vWait() {
   return '<div class="main center" style="justify-content:center;gap:20px" role="status" aria-live="polite"><div class="spin"></div><div style="font-size:18px;font-weight:700">Reserving your place…</div></div>';
